@@ -1,0 +1,104 @@
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+type Mahasiswa struct {
+	Nama         string
+	NIM          string
+	Totalbayar   int
+	StatusLunas  bool
+	TanggalBayar string
+}
+
+var datamahasiswa []Mahasiswa
+var totalpengeluaran int
+
+const kasperorang = 100000
+
+func pengeluaranKelas() {
+	var jumlah int
+	var totalPengeluaran int
+	var keterangan string
+
+	fmt.Println("=== Pengeluaran Kelas ===")
+
+	fmt.Print("Masukkan jumlah pengeluaran: ")
+	fmt.Scanln(&jumlah)
+
+	fmt.Print("Masukkan keterangan: ")
+	fmt.Scanln(&keterangan)
+
+	totalKas := 0
+	for i := 0; i < len(datamahasiswa); i++ {
+		totalKas += datamahasiswa[i].Totalbayar
+	}
+
+	saldo := totalKas - totalPengeluaran
+	saldo := totalKas - totalpengeluaran
+
+	if jumlah > saldo {
+		fmt.Println("Pengeluaran gagal, saldo kas tidak mencukupi")
+		return
+	}
+
+	totalPengeluaran += jumlah
+	totalpengeluaran += jumlah
+
+	fmt.Println()
+	fmt.Println("PENGELUARAN BERHASIL")
+	fmt.Println("Jumlah Pengeluaran :", jumlah)
+	fmt.Println("Keterangan         :", keterangan)
+	fmt.Println("Sisa Saldo Kas     :", saldo-jumlah)
+	fmt.Println("Sisa Saldo Kas     :", totalKas-totalpengeluaran)
+}
+
+func urutkanPenunggakKas() {
+	var temp Mahasiswa
+
+	for i := 0; i < len(datamahasiswa)-1; i++ {
+		for j := 0; j < len(datamahasiswa)-i-1; j++ {
+			if datamahasiswa[j].Totalbayar > datamahasiswa[j+1].Totalbayar {
+				temp = datamahasiswa[j]
+				datamahasiswa[j] = datamahasiswa[j+1]
+				datamahasiswa[j+1] = temp
+			}
+		}
+	}
+
+	fmt.Println("Daftar Mahasiswa (Diurutkan dari pembayaran terkecil)")
+	fmt.Println("_____________________________________________________")
+
+	for i := 0; i < len(datamahasiswa); i++ {
+		fmt.Printf("%d. %s (%s) - Total Bayar: Rp %d\n",
+			i+1,
+			datamahasiswa[i].Nama,
+			datamahasiswa[i].NIM,
+			datamahasiswa[i].Totalbayar)
+	}
+}
+
+func TambahMahasiswa() {
+	var nim, nama string
+
+	fmt.Println("=== Tambah Mahasiswa ===")
+
+	fmt.Println("Masukkan NIM: ")
+	fmt.Scanln(&nim)
+
+	fmt.Println("Masukkan Nama: ")
+	fmt.Scanln(&nama)
+
+	mhsBaru := Mahasiswa{
+		NIM:         nim,
+		Nama:        nama,
+		Totalbayar:  0,
+		StatusLunas: false,
+	}
+
+	datamahasiswa = append(datamahasiswa, mhsBaru)
+
+	fmt.Println("Data mahasiswa berhasil ditambahkan")
+}
