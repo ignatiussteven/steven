@@ -102,3 +102,62 @@ func TambahMahasiswa() {
 
 	fmt.Println("Data mahasiswa berhasil ditambahkan")
 }
+func main() {
+	var pilih int
+
+	for {
+		fmt.Println("___________________________________________")
+		fmt.Println("       SIKAS APLIKASI KAS MAHASISWA       ")
+		fmt.Println("___________________________________________")
+		fmt.Println("1. Tampilkan Daftar Kas & Status")
+		fmt.Println("2. Input Pembayaran Kas")
+		fmt.Println("3. Input Pengeluaran Kelas")
+		fmt.Println("4. Cari Data Mahasiswa")
+		fmt.Println("5. Urutkan Penunggak Kas")
+		fmt.Println("6. Tambah Data Baru")
+		fmt.Println("7. Edit Data")
+		fmt.Println("8. Menghapus Data")
+		fmt.Println("9. Keluar")
+		fmt.Println("___________________________________________")
+		fmt.Print("Pilih menu (1-9): ")
+		fmt.Scanln(&pilih)
+
+		switch pilih {
+		case 1:
+			fmt.Println("Anda memilih 1 : Tampilkan Daftar Kas & Status")
+			fmt.Println()
+			tampilkandaftarkas()
+		case 2:
+			fmt.Println("Anda memilih 2 : Input Pembayaran Kas")
+			fmt.Println()
+			pembayarankas()
+		case 3:
+			fmt.Println("Anda memilih 3 : Input Pengeluaran Kelas")
+			fmt.Println()
+			pengeluaranKelas()
+		case 4:
+			fmt.Println("Anda memilih 4 : Cari Data Mahasiswa")
+			fmt.Println()
+			cariDataMahasiswa()
+		case 5:
+			fmt.Println("Anda memilih 5 : Urutkan Penunggak Kas")
+			fmt.Println()
+			urutkanPenunggakKas()
+		case 6:
+			fmt.Println("Anda memilih 6 : Tambah Data Baru")
+			fmt.Println()
+			TambahMahasiswa()
+		case 7:
+			fmt.Println("Anda memilih 7 : Edit Data")
+			fmt.Println()
+			editData()
+		case 8:
+			fmt.Println("Anda memilih 8 : Menghapus Data")
+			fmt.Println()
+		case 9:
+			fmt.Println("Anda memilih 9 : Keluar")
+			fmt.Println("Terima kasih telah menggunakan aplikasi SIKAS")
+			return
+		}
+	}
+}
